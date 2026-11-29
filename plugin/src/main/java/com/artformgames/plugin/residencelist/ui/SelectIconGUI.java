@@ -48,11 +48,7 @@ public class SelectIconGUI extends GUI {
         if (clickedItem == null || clickedItem.getType() == Material.AIR) return;
 
         player.closeInventory();
-        if (FoliaUtil.isFolia) {
-            FoliaUtil.runEntity(player, () -> callback.accept(player, clickedItem));
-        } else {
-            Main.getInstance().getScheduler().run(() -> callback.accept(player, clickedItem));
-        }
+        FoliaUtil.runEntity(player, () -> callback.accept(player, clickedItem));
     }
 
     public interface CONFIG extends Configuration {

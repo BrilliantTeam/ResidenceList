@@ -33,11 +33,7 @@ public class EditHandler implements Listener {
         String input = event.getMessage();
 
         if (input.isBlank() || input.equalsIgnoreCase("#cancel")) return;
-        if (FoliaUtil.isFolia) {
-            FoliaUtil.runEntity(player, () -> target.accept(player, event.getMessage()));
-        } else {
-            Main.getInstance().getScheduler().run(() -> target.accept(player, event.getMessage()));
-        }
+        FoliaUtil.runEntity(player, () -> target.accept(player, event.getMessage()));
     }
 
     @EventHandler

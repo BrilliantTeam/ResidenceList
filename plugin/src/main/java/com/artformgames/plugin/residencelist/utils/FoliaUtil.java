@@ -4,16 +4,6 @@ import org.bukkit.entity.Entity;
 import org.bukkit.plugin.Plugin;
 
 public class FoliaUtil {
-    public static boolean isFolia;
-    static {
-        try {
-            Class.forName("io.papermc.paper.threadedregions.RegionizedServer");
-            isFolia = true;
-        } catch (ClassNotFoundException e) {
-            isFolia = false;
-        }
-    }
-
     private static Plugin plugin;
     public static void init(Plugin plugin) {
         FoliaUtil.plugin = plugin;
