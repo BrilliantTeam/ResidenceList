@@ -3,7 +3,6 @@ package com.artformgames.plugin.residencelist.ui;
 import cc.carm.lib.configuration.core.Configuration;
 import cc.carm.lib.easyplugin.gui.GUI;
 import cc.carm.lib.easyplugin.gui.GUIItem;
-import cc.carm.lib.easyplugin.gui.GUIType;
 import cc.carm.lib.easyplugin.gui.paged.AutoPagedGUI;
 import cc.carm.lib.mineconfiguration.bukkit.value.ConfiguredMessage;
 import cc.carm.lib.mineconfiguration.bukkit.value.ConfiguredMessageList;
@@ -42,13 +41,15 @@ public class ResidenceInfoUI extends AutoPagedGUI {
     protected @Nullable GUI previousGUI;
 
     public ResidenceInfoUI(@NotNull Player viewer, @NotNull ResidenceData data, @Nullable GUI previousGUI) {
-        super(GUIType.SIX_BY_NINE, Objects.requireNonNull(CONFIG.TITLE.parse(viewer, data.getDisplayName())), 28, 52);
+        super(GUIUtils.detailsType(), Objects.requireNonNull(CONFIG.TITLE.parse(viewer, data.getDisplayName())), GUIUtils.rateSlots());
         this.viewer = viewer;
         this.data = data;
         this.previousGUI = previousGUI;
 
-        setPreviousPageSlot(36);
-        setNextPageSlot(44);
+        if (PluginConfig.SETTINGS.ENABLE_RATING.getNotNull()) {
+            setPreviousPageSlot(36);
+            setNextPageSlot(44);
+        }
         setPreviousPageUI(PluginConfig.ICON.PAGE.PREVIOUS_PAGE.get(viewer));
         setNextPageUI(PluginConfig.ICON.PAGE.NEXT_PAGE.get(viewer));
         setNoPreviousPageUI(PluginConfig.ICON.PAGE.NO_PREVIOUS_PAGE.get(viewer));
