@@ -48,6 +48,9 @@ public interface PluginConfig extends Configuration {
         @HeaderComment("Default residence status (Public = true / Private = false)")
         ConfiguredValue<Boolean> DEFAULT_STATUS = ConfiguredValue.of(Boolean.class, true);
 
+        @HeaderComment("Whether players can rate and comment on residences. Existing rates are kept when disabled.")
+        ConfiguredValue<Boolean> ENABLE_RATING = ConfiguredValue.of(Boolean.class, true);
+
         @HeaderComment("How many letters are displayed per line in the residence description.")
         ConfiguredValue<Integer> LETTERS_PRE_LINE = ConfiguredValue.of(Integer.class, 35);
 

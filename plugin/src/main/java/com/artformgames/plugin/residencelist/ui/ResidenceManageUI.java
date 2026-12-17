@@ -180,6 +180,8 @@ public class ResidenceManageUI extends AutoPagedGUI {
     }
 
     public void loadRates() {
+        if (!PluginConfig.SETTINGS.ENABLE_RATING.getNotNull()) return;
+
         if (getData().getRates().isEmpty()) {
             setItem(40, new GUIItem(CONFIG.ITEMS.EMPTY.get(getViewer())));
             return;

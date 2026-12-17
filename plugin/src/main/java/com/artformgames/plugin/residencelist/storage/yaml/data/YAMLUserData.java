@@ -3,6 +3,7 @@ package com.artformgames.plugin.residencelist.storage.yaml.data;
 import cc.carm.lib.easyplugin.user.UserData;
 import com.artformgames.plugin.residencelist.api.sort.SortFunctions;
 import com.artformgames.plugin.residencelist.api.user.UserListData;
+import com.artformgames.plugin.residencelist.conf.PluginConfig;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -48,7 +49,7 @@ public class YAMLUserData extends UserData<UUID> implements UserListData {
 
     @Override
     public @NotNull SortFunctions getSortFunction() {
-        return this.sortFunction;
+        return isSortDisabled(this.sortFunction) ? SortFunctions.NAME : this.sortFunction;
     }
 
     @Override
@@ -58,7 +59,11 @@ public class YAMLUserData extends UserData<UUID> implements UserListData {
 
     @Override
     public void setSortFunction(@NotNull SortFunctions function) {
-        this.sortFunction = function;
+        this.sortFunction = isSortDisabled(function) ? function.next() : function;
+    }
+
+    private static boolean isSortDisabled(@NotNull SortFunctions function) {
+        return function == SortFunctions.RATINGS && !PluginConfig.SETTINGS.ENABLE_RATING.getNotNull();
     }
 
     @Override
